@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscazón — Comparador Rápido de Precios Bajos</title>
+  <!-- Carga de Tailwind CSS para estilos modernos, ligeros y adaptables -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter para una lectura limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+
+    /* Animación suave de pulsación para el botón circular ¡VER! del boceto */
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(37, 99, 235, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+      }
+    }
+
+    .btn-ver-pulse:hover {
+      animation: pulseRing 1.5s infinite;
+    }
+
+    /* Transición suave para las tarjetas de producto */
+    .product-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start py-4 px-3 sm:py-8 sm:px-4 text-slate-800">
+
+  <!-- Contenedor principal tipo teléfono móvil (fiel al marco dibujado en tu cuaderno) -->
+  <main class="w-full max-w-md bg-white rounded-[2.2rem] shadow-2xl border-4 border-slate-800 overflow-hidden flex flex-col">
+    
+    <!-- Barra superior decorativa estilo smartphone -->
+    <div class="w-full pt-2.5 pb-1 flex justify-center items-center bg-slate-50/70">
+      <div class="w-20 h-1.5 bg-slate-300 rounded-full"></div>
+    </div>
+
+    <!-- Contenido interno de la app -->
+    <div class="p-4 sm:p-6 flex-1 flex flex-col">
+
+      <!-- 1. CABECERA CON EL LOGO 'BUSCAZÓN' COLORIDO DEL BOCETO -->
+      <header class="text-center mb-4">
+        <div class="inline-block border-2 border-slate-800 rounded-2xl px-5 py-1.5 bg-white shadow-sm mb-1.5">
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight select-none" aria-label="Buscazón">
+            <span class="text-blue-600">B</span><span class="text-amber-500">u</span><span class="text-orange-500">s</span><span class="text-sky-600">c</span><span class="text-emerald-600">a</span><span class="text-rose-600">z</span><span class="text-blue-600">ó</span><span class="text-orange-500">n</span>
+          </h1>
+        </div>
+        <p class="text-xs font-medium text-slate-500">
+          Comparador rápido de precios bajos en tiendas oficiales
+        </p>
+      </header>
+
+      <!-- 2. BARRA DE BÚSQUEDA CON ICONO DE LUPA -->
+      <section aria-label="Buscador de productos" class="space-y-3">
+        <div class="relative">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="¿Qué deseas buscar? (ej. auriculares...)"
+            autocomplete="off"
+            class="w-full pl-4 pr-11 py-3 bg-slate-50 border-2 border-slate-800 rounded-2xl text-sm sm:text-base font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
+          />
+          <button
+            type="button"
+            id="iconSearchBtn"
+            title="Buscar ahora"
+            aria-label="Ejecutar búsqueda"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 text-slate-700 hover:text-blue-600 rounded-xl transition"
+          >
+            <!-- Icono SVG de lupa -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sugerencias rápidas de prueba en un toque -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <span class="text-[11px] font-semibold text-slate-400 mr-0.5">Probar:</span>
+          <button type="button" data-quick="Auriculares bluetooth" class="quick-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-700 text-slate-600 transition">
+            Auriculares
+          </button>
+          <button type="button" data-quick="Ratón gaming" class="quick-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-700 text-slate-600 transition">
+            Ratón gaming
+          </button>
+          <button type="button" data-quick="Sudadera oversize" class="quick-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-700 text-slate-600 transition">
+            Sudadera
+          </button>
+          <button type="button" data-quick="Teclado mecánico" class="quick-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-700 text-slate-600 transition">
+            Teclado mecánico
+          </button>
+        </div>
+
+        <!-- 3. CAMPO CENTRADO 'MÁX €' DEL BOCETO -->
+        <div class="flex justify-center">
+          <div class="inline-flex items-center bg-slate-50 border-2 border-slate-800 rounded-xl px-3 py-1.5 shadow-xs focus-within:ring-2 focus-within:ring-emerald-500 focus-within:bg-white transition">
+            <label for="maxPriceInput" class="text-xs sm:text-sm font-extrabold text-slate-700 mr-2 select-none">
+              Máx €
+            </label>
+            <input
+              type="number"
+              id="maxPriceInput"
+              min="1"
+              step="1"
+              placeholder="Ej. 25"
+              class="w-20 text-center text-sm sm:text-base font-bold text-emerald-700 bg-transparent focus:outline-none placeholder-slate-400"
+            />
+          </div>
+        </div>
+
+        <!-- 4. BOTÓN CIRCULAR CENTRAL GRANDE '¡VER!' -->
+        <div class="flex flex-col items-center pt-1 pb-2">
+          <button
+            type="button"
+            id="verBtn"
+            class="btn-ver-pulse w-24 h-24 sm:w-28 sm:h-28 rounded-full border-[3px] border-slate-900 bg-gradient-to-b from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-95 text-white font-black text-xl sm:text-2xl tracking-wide shadow-lg flex flex-col items-center justify-center cursor-pointer transition select-none"
+          >
+            <span>¡VER!</span>
+            <span class="text-[10px] font-semibold text-blue-100 tracking-normal mt-0.5">Filtrar chollos</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Mensaje de estado / aviso ligero sin alert() -->
+      <div id="statusBanner" class="hidden mb-3 px-3 py-2 rounded-xl text-xs font-semibold text-center transition"></div>
+
+      <!-- 5. CUADRÍCULA 2x2 DE RESULTADOS (FIEL AL BOCETO) -->
+      <section aria-label="Resultados por tienda" class="mt-1">
+        <div class="flex items-center justify-between mb-2 px-0.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500" id="resultsHeading">
+            Tiendas listas (4 principales)
+          </h2>
+          <button
+            type="button"
+            id="toggleExtraStoresBtn"
+            class="text-xs font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 cursor-pointer"
+          >
+            + Ver más tiendas
+          </button>
+        </div>
+
+        <!-- Grid 2x2 exacto como en tu dibujo -->
+        <div id="cardsGrid" class="grid grid-cols-2 gap-3">
+          <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+        </div>
+      </section>
+
+      <!-- 6. BOTÓN SECUNDARIO: ABRIR TODAS LAS TIENDAS A LA VEZ -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col gap-2">
+        <button
+          type="button"
+          id="openAllBtn"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
+        >
+          <span>Abrir todas las tiendas filtradas a la vez</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </button>
+
+        <!-- 7. NOTA ACLARATORIA SUTIL -->
+        <p class="text-[11px] leading-snug text-center text-slate-400 px-2">
+          Al pulsar cualquier tarjeta se abre la web oficial con tu búsqueda ya ordenada por <strong>precio más bajo</strong> y tu límite máximo aplicado.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Configuración de tiendas soportadas en Buscazón.
+     * Cada tienda construye su URL oficial de búsqueda con orden por precio más bajo
+     * y aplica el filtro de precio máximo cuando el usuario lo indica.
+     */
+    const STORES = [
+      {
+        id: 'amazon',
+        name: 'Amazon',
+        badgeBg: 'bg-amber-100 text-amber-900 border-amber-300',
+        accentColor: '#f59e0b',
+        buildUrl: (query, maxPrice) => {
+          const q = encodeURIComponent(query);
+          // Ordenar de menor a mayor precio en Amazon.es + filtro high-price si existe
+          let url = `https://www.amazon.es/s?k=${q}&s=price-asc-rank`;
+          if (maxPrice && maxPrice > 0) {
+            url += `&high-price=${encodeURIComponent(maxPrice)}`;
+          }
+          return url;
+        }
+      },
+      {
+        id: 'aliexpress',
+        name: 'AliExpress',
+        badgeBg: 'bg-rose-100 text-rose-900 border-rose-300',
+        accentColor: '#e11d48',
+        buildUrl: (query, maxPrice) => {
+          const slug = encodeURIComponent(query.trim().replace(/\s+/g, '-'));
+          const q = encodeURIComponent(query);
+          // Ordenar por precio ascendente y precio máximo en AliExpress
+          let url = `https://es.aliexpress.com/w/wholesale-${slug}.html?SearchText=${q}&SortType=price_asc`;
+          if (maxPrice && maxPrice > 0) {
+            url += `&maxPrice=${encodeURIComponent(maxPrice)}`;
+          }
+          return url;
+        }
+      },
+      {
+        id: 'temu',
+        name: 'Temu',
+        badgeBg: 'bg-orange-100 text-orange-900 border-orange-300',
+        accentColor: '#ea580c',
+        buildUrl: (query, maxPrice) => {
+          const q = encodeURIComponent(query);
+          // Búsqueda directa ordenada por precio bajo en Temu
+          let url = `https://www.temu.com/search_result.html?search_key=${q}&sort=price_asc`;
+          if (maxPrice && maxPrice > 0) {
+            url += `&max_price=${encodeURIComponent(maxPrice)}`;
+          }
+          return url;
+        }
+      },
+      {
+        id: 'shein',
+        name: 'Shein',
+        badgeBg: 'bg-slate-200 text-slate-900 border-slate-400',
+        accentColor: '#0f172a',
+        buildUrl: (query, maxPrice) => {
+          const q = encodeURIComponent(query);
+          // Búsqueda en Shein España ordenada de menor a mayor precio
+          let url = `https://es.shein.com/pdsearch/${q}/?sort=7`;
+          if (maxPrice && maxPrice > 0) {
+            url += `&max_price=${encodeURIComponent(maxPrice)}`;
+          }
+          return url;
+        }
+      },
+      {
+        id: 'miravia',
+        name: 'Miravia',
+        badgeBg: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300',
+        accentColor: '#c026d3',
+        extra: true,
+        buildUrl: (query, maxPrice) => {
+          const q = encodeURIComponent(query);
+          let url = `https://www.miravia.es/s/?q=${q}&sort=price_asc`;
+          if (maxPrice && maxPrice > 0) {
+            url += `&price_max=${encodeURIComponent(maxPrice)}`;
+          }
+          return url;
+        }
+      },
+      {
+        id: 'wallapop',
+        name: 'Wallapop',
+        badgeBg: 'bg-teal-100 text-teal-900 border-teal-300',
+        accentColor: '#0d9488',
+        extra: true,
+        buildUrl: (query, maxPrice) => {
+          const q = encodeURIComponent(query);
+          let url = `https://es.wallapop.com/app/search?keywords=${q}&order_by=price_low_to_high`;
+          if (maxPrice && maxPrice > 0) {
+            url += `&max_sale_price=${encodeURIComponent(maxPrice)}`;
+          }
+          return url;
+        }
+      }
+    ];
+
+    // Estado actual de la aplicación
+    let currentQuery = '';
+    let currentMaxPrice = null;
+    let showExtraStores = false;
+
+    // Referencias a elementos del DOM
+    const searchInput = document.getElementById('searchInput');
+    const maxPriceInput = document.getElementById('maxPriceInput');
+    const verBtn = document.getElementById('verBtn');
+    const iconSearchBtn = document.getElementById('iconSearchBtn');
+    const cardsGrid = document.getElementById('cardsGrid');
+    const statusBanner = document.getElementById('statusBanner');
+    const toggleExtraStoresBtn = document.getElementById('toggleExtraStoresBtn');
+    const resultsHeading = document.getElementById('resultsHeading');
+    const openAllBtn = document.getElementById('openAllBtn');
+
+    /**
+     * Genera una ilustración SVG limpia y dinámica según la categoría detectada
+     * en la búsqueda del usuario para el recuadro central de la tarjeta.
+     */
+    function getCategoryIllustration(query, accentColor) {
+      const q = (query || '').toLowerCase();
+
+      // Auriculares / Audio
+      if (q.includes('auricular') || q.includes('casco') || q.includes('audio') || q.includes('altavoz')) {
+        return `
+          <svg viewBox="0 0 80 80" class="w-14 h-14" fill="none" stroke="${accentColor}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 44v-4a22 22 0 0 1 44 0v4" />
+            <rect x="13" y="42" width="11" height="18" rx="5" fill="${accentColor}20" />
+            <rect x="56" y="42" width="11" height="18" rx="5" fill="${accentColor}20" />
+          </svg>`;
+      }
+
+      // Ratón / Teclado / PC / Gaming
+      if (q.includes('raton') || q.includes('ratón') || q.includes('teclado') || q.includes('pc') || q.includes('gaming') || q.includes('mando')) {
+        return `
+          <svg viewBox="0 0 80 80" class="w-14 h-14" fill="none" stroke="${accentColor}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="24" y="14" width="32" height="52" rx="16" fill="${accentColor}18" />
+            <line x1="40" y1="14" x2="40" y2="34" />
+            <rect x="37" y="21" width="6" height="9" rx="3" fill="${accentColor}" />
+          </svg>`;
+      }
+
+      // Ropa / Sudadera / Zapatillas / Camiseta
+      if (q.includes('sudadera') || q.includes('camiseta') || q.includes('ropa') || q.includes('zapatilla') || q.includes('chaqueta') || q.includes('pantalon')) {
+        return `
+          <svg viewBox="0 0 80 80" class="w-14 h-14" fill="none" stroke="${accentColor}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M26 20l14-6 14 6 12 12-8 9-6-5v26H28V36l-6 5-8-9 12-12z" fill="${accentColor}18" />
+          </svg>`;
+      }
+
+      // Móvil / Funda / Cargador / Cable
+      if (q.includes('movil') || q.includes('móvil') || q.includes('funda') || q.includes('cargador') || q.includes('cable') || q.includes('iphone')) {
+        return `
+          <svg viewBox="0 0 80 80" class="w-14 h-14" fill="none" stroke="${accentColor}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="24" y="12" width="32" height="56" rx="6" fill="${accentColor}18" />
+            <line x1="36" y1="18" x2="44" y2="18" />
+            <circle cx="40" cy="60" r="2.2" fill="${accentColor}" />
+          </svg>`;
+      }
+
+      // Icono genérico de etiqueta de chollo / bolsa de compra
+      return `
+        <svg viewBox="0 0 80 80" class="w-14 h-14" fill="none" stroke="${accentColor}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 28h36l3 36H19l3-36z" fill="${accentColor}18" />
+          <path d="M31 28v-5a9 9 0 0 1 18 0v5" />
+          <path d="M35 45l4 4 8-8" />
+        </svg>`;
+    }
+
+    /**
+     * Muestra un mensaje informativo limpio en la interfaz (sin usar alert).
+     */
+    function showStatus(message, type = 'info') {
+      statusBanner.textContent = message;
+      statusBanner.classList.remove(
+        'hidden',
+        'bg-blue-50',
+        'text-blue-700',
+        'border-blue-200',
+        'bg-amber-50',
+        'text-amber-800',
+        'border-amber-200',
+        'bg-emerald-50',
+        'text-emerald-800',
+        'border-emerald-200'
+      );
+      statusBanner.classList.add('border');
+
+      if (type === 'warn') {
+        statusBanner.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+      } else if (type === 'success') {
+        statusBanner.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      } else {
+        statusBanner.classList.add('bg-blue-50', 'text-blue-700', 'border-blue-200');
+      }
+    }
+
+    /**
+     * Renderiza las tarjetas en la cuadrícula 2x2 siguiendo exactamente
+     * la estructura del boceto:
+     * - Arriba derecha: etiqueta WEB (nombre de la tienda)
+     * - Centro: imagen / ilustración del producto
+     * - Abajo izquierda: Nombre del producto
+     * - Abajo derecha: Precio / Tope €
+     */
+    function renderCards() {
+      const visibleStores = showExtraStores ? STORES : STORES.filter(store => !store.extra);
+      const effectiveQuery = currentQuery.trim() || 'Chollos del día';
+      const hasSearch = currentQuery.trim().length > 0;
+
+      resultsHeading.textContent = showExtraStores
+        ? `Tiendas activas (${visibleStores.length})`
+        : 'Tiendas principales (2×2)';
+
+      cardsGrid.innerHTML = visibleStores.map(store => {
+        const targetUrl = store.buildUrl(effectiveQuery, currentMaxPrice);
+        const priceLabel = currentMaxPrice && currentMaxPrice > 0
+          ? `≤ ${currentMaxPrice} €`
+          : 'Min €';
+
+        return `
+          <a
+            href="${targetUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver ${effectiveQuery} más barato en ${store.name}"
+            class="product-card group flex flex-col justify-between border-2 border-slate-800 rounded-2xl bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-blue-600 cursor-pointer"
+          >
+            <!-- Parte superior: Etiqueta 'WEB' arriba a la derecha (tal cual en el boceto) -->
+            <div class="px-2.5 pt-2 pb-1 flex items-center justify-between">
+              <span class="text-[10px] font-bold text-slate-400">
+                ${hasSearch ? 'Orden: +barato' : 'Listo'}
+              </span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md border ${store.badgeBg}">
+                ${store.name}
+              </span>
+            </div>
+
+            <!-- Centro: Imagen / vista previa visual del producto -->
+            <div class="my-1 mx-2.5 h-24 rounded-xl bg-slate-50 group-hover:bg-blue-50/50 border border-slate-200 flex flex-col items-center justify-center relative overflow-hidden transition">
+              ${getCategoryIllustration(effectiveQuery, store.accentColor)}
+              <span class="mt-1 text-[10px] font-semibold text-slate-500 group-hover:text-blue-600 flex items-center gap-0.5 transition">
+                Ver en tienda
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+
+            <!-- Pie de tarjeta dividido como en tu boceto: [ Nombre | € ] -->
+            <div class="mt-1 border-t-2 border-slate-800 grid grid-cols-12 items-stretch bg-slate-50/60">
+              <div class="col-span-8 px-2 py-1.5 border-r-2 border-slate-800 flex flex-col justify-center">
+                <span class="text-xs font-bold text-slate-800 truncate" title="${effectiveQuery}">
+                  ${effectiveQuery}
+                </span>
+                <span class="text-[9px] font-medium text-slate-500 truncate">
+                  Precio más bajo
+                </span>
+              </div>
+              <div class="col-span-4 px-1.5 py-1.5 flex items-center justify-center bg-emerald-50/80">
+                <span class="text-xs font-black text-emerald-700 whitespace-nowrap">
+                  ${priceLabel}
+                </span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Ejecuta la actualización de búsqueda al pulsar "¡VER!" o Enter.
+     */
+    function executeSearch() {
+      const rawQuery = searchInput.value.trim();
+      const rawMax = parseFloat(maxPriceInput.value);
+
+      if (!rawQuery) {
+        showStatus('Escribe arriba qué producto quieres buscar (o pulsa una sugerencia).', 'warn');
+        searchInput.focus();
+        return;
+      }
+
+      currentQuery = rawQuery;
+      currentMaxPrice = !isNaN(rawMax) && rawMax > 0 ? rawMax : null;
+
+      renderCards();
+
+      const maxText = currentMaxPrice ? ` con tope de ${currentMaxPrice} €` : '';
+      showStatus(`¡Listo! Pulsa cualquier tarjeta para ver "${currentQuery}"${maxText}.`, 'success');
+    }
+
+    // Eventos principales
+    verBtn.addEventListener('click', executeSearch);
+    iconSearchBtn.addEventListener('click', executeSearch);
+
+    // Permitir buscar pulsando Enter en cualquiera de los dos inputs
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') executeSearch();
+    });
+    maxPriceInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') executeSearch();
+    });
+
+    // Sugerencias rápidas con un clic
+    document.querySelectorAll('.quick-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        searchInput.value = chip.getAttribute('data-quick');
+        executeSearch();
+      });
+    });
+
+    // Mostrar/ocultar tiendas extra (Miravia y Wallapop)
+    toggleExtraStoresBtn.addEventListener('click', () => {
+      showExtraStores = !showExtraStores;
+      toggleExtraStoresBtn.textContent = showExtraStores ? '− Volver a 4 tiendas' : '+ Ver más tiendas';
+      renderCards();
+    });
+
+    // Abrir todas las tiendas visibles a la vez en pestañas nuevas
+    openAllBtn.addEventListener('click', () => {
+      const rawQuery = searchInput.value.trim();
+      if (!rawQuery) {
+        showStatus('Escribe primero qué quieres buscar antes de abrir todas las tiendas.', 'warn');
+        searchInput.focus();
+        return;
+      }
+
+      executeSearch();
+      const visibleStores = showExtraStores ? STORES : STORES.filter(store => !store.extra);
+      visibleStores.forEach(store => {
+        const url = store.buildUrl(currentQuery, currentMaxPrice);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+      showStatus(`Abriendo ${visibleStores.length} tiendas filtradas para "${currentQuery}"...`, 'info');
+    });
+
+    // Render inicial al cargar la app
+    renderCards();
+  </script>
+</body>
+</html>
